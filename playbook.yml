@@ -1,0 +1,35 @@
+---
+- name: Employee Onboarding
+
+  hosts: servers
+
+  become: yes
+
+  vars_files:
+    - users.yml
+
+  tasks:
+    - name: Create Linux groups
+      group:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ employee_groups }}"
+
+    - name: Create Linux users
+      user:
+        name: "{{ item.name }}"
+        group: "{{ item.group }}"
+        shell: /bin/bash
+        create_home: yes
+        state: present
+      loop: "{{ users }}"
+
+    - name: Create department directories
+      file:
+        path: "/opt/company/{{ item }}"
+        state: directory
+        owner: root
+        group: "{{ item }}"
+        mode: '0770'
+      loop: "{{ employee_groups }}"
+

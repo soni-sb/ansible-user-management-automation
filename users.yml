@@ -1,0 +1,25 @@
+employee_groups:
+
+  - developers
+  - qa
+  - devops
+  - testers
+  - managers
+
+
+users:
+
+  - name: Alice
+    group: developers
+
+  - name: Bob
+    group: qa
+
+  - name: Charlie
+    group: devops
+
+  - name: John
+    group: testers
+  
+  - name: Rose
+    group: managers
